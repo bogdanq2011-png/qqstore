@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QQ STORE — Уличная одежда | Казахстан</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-secondary: #f1f5f9;
+      --card-bg: #ffffff;
+      --text: #09090b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #09090b;
+      --accent-text: #ffffff;
+      --badge-bg: #f1f5f9;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #09090b;
+      --bg-secondary: #121215;
+      --card-bg: #141418;
+      --text: #fafafa;
+      --text-muted: #a1a1aa;
+      --border: #27272a;
+      --accent: #fafafa;
+      --accent-text: #09090b;
+      --badge-bg: #1c1c21;
+      --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      padding: 10px 0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex-shrink: 0;
+      animation: floatLogo 3.6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .logo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+      transform: translate3d(-120%, 0, 0);
+      animation: logoShine 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      display: block;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -2.5px, 0); }
+    }
+
+    @keyframes logoShine {
+      0%, 60% { transform: translate3d(-120%, 0, 0); }
+      100% { transform: translate3d(120%, 0, 0); }
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lang-switch {
+      display: flex;
+      background: var(--bg-secondary);
+      border-radius: 10px;
+      padding: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+      will-change: transform;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 32px 0 20px;
+    }
+
+    .new-drop-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.55; }
+    }
+
+    .shimmer-text {
+      background: linear-gradient(90deg, var(--text) 0%, #94a3b8 45%, var(--text) 90%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 3.2s linear infinite;
+    }
+
+    @keyframes shimmerText {
+      to { background-position: 200% center; }
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4.5vw, 40px);
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 640px;
+      margin-bottom: 18px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* Controls: Categories + Search */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 12px 0 22px;
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--bg-secondary);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cat-btn:active {
+      transform: scale(0.96);
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .search-wrap {
+      position: relative;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--text);
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      padding-bottom: 48px;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 1060px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      content-visibility: auto;
+      contain-intrinsic-size: 360px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      will-change: transform;
+      animation: cardFadeIn 0.32s ease backwards;
+    }
+
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @media (hover: hover) {
+      .card:hover {
+        transform: translate3d(0, -4px, 0);
+        box-shadow: var(--shadow);
+      }
+    }
+
+    .card:active {
+      transform: scale(0.985);
+    }
+
+    .card-img-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #0d0d10;
+      overflow: hidden;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .status-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(9, 9, 11, 0.78);
+      color: #fafafa;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .new-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #fafafa;
+      color: #09090b;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .card-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .card-cat {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .color-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+    }
+
+    .card-price {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      margin-top: 16px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .copyright {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      transform: translate3d(0, 14px, 0) scale(0.98);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @media (max-width: 680px) {
+      .modal {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .modal-img-wrap {
+      background: #0d0d10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+      max-height: 480px;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 100%;
+      max-height: 480px;
+      object-fit: contain;
+      transition: opacity 0.18s ease;
+    }
+
+    .modal-content {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .option-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg-secondary);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .pill-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1px solid rgba(128, 128, 128, 0.5);
+    }
+
+    .size-chart-toggle {
+      background: none;
+      border: none;
+      color: var(--text);
+      text-decoration: underline;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    .size-chart-box {
+      display: none;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+    }
+
+    .size-chart-box.open {
+      display: block;
+    }
+
+    .size-chart-box table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      margin-bottom: 8px;
+    }
+
+    .size-chart-box th, .size-chart-box td {
+      padding: 5px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .size-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="logo-wrap">
+          <img src="logo.png" alt="QQ STORE" onerror="this.parentElement.style.display='none'" />
+        </span>
+        <span>QQ STORE</span>
+      </a>
+
+      <div class="header-controls">
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kz">KZ</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button class="btn" id="themeBtn">Авто</button>
+        <a href="https://t.me/Xzktotomb" target="_blank" class="btn btn-primary" data-i18n="write">Написать</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="new-drop-pill">
+        <span class="pulse-dot"></span>
+        <span class="shimmer-text" data-i18n="newDropBadge">Новый ассортимент · Зимний дроп</span>
+      </div>
+      <h1 data-i18n="heroTitle">QQ STORE — уличная одежда</h1>
+      <p data-i18n="heroSubtitle">Каталог под заказ (14–20 дней): выбираешь вещь, цвет и размер, оформляем в Telegram.</p>
+      <div class="badges">
+        <span class="badge" data-i18n="badge1">Зимний дроп без оверпрайса</span>
+        <span class="badge" data-i18n="badge2">Скидка 10% при заказе от 2 вещей</span>
+        <span class="badge" data-i18n="badge3">Доставка по Астане день в день и по всему Казахстану</span>
+      </div>
+    </section>
+
+    <section class="controls-bar">
+      <nav class="categories" id="categoryTabs">
+        <button class="cat-btn active" data-cat="all" data-i18n="catAll">Все</button>
+        <button class="cat-btn" data-cat="jackets" data-i18n="catJackets">Куртки</button>
+        <button class="cat-btn" data-cat="hoodies" data-i18n="catHoodies">Худи и Свитеры</button>
+        <button class="cat-btn" data-cat="tshirts" data-i18n="catTshirts">Футболки и Лонгсливы</button>
+        <button class="cat-btn" data-cat="jeans" data-i18n="catJeans">Джинсы и Штаны</button>
+        <button class="cat-btn" data-cat="shoes" data-i18n="catShoes">Обувь</button>
+        <button class="cat-btn" data-cat="accessories" data-i18n="catAccessories">Аксессуары</button>
+      </nav>
+
+      <div class="search-wrap">
+        <input type="text" class="search-input" id="searchInput" placeholder="Поиск по названию..." data-i18n-placeholder="searchPlaceholder" />
+      </div>
+    </section>
+
+    <section class="grid" id="productGrid"></section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a href="#" class="brand">
+        <span class="logo-wrap">
+          <img src="logo.png" alt="QQ STORE" onerror="this.parentElement.style.display='none'" />
+        </span>
+        <span>QQ STORE</span>
+      </a>
+      <div class="footer-links">
+        <span>Telegram-канал: <a href="https://t.me/qqstore_kz" target="_blank">@qqstore_kz</a></span>
+        <span>Менеджер: <a href="https://t.me/Xzktotomb" target="_blank">@Xzktotomb</a></span>
+        <span>TikTok: <a href="https://www.tiktok.com/@qqstore_kz" target="_blank">@qqstore_kz</a></span>
+      </div>
+      <div class="copyright" data-i18n="copyright">© QQ STORE · Доставка по Астане день в день и по всему Казахстану</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal">
+      <button class="modal-close" id="closeModal">✕</button>
+      <div class="modal-img-wrap">
+        <img src="" alt="" class="modal-img" id="modalImg" />
+      </div>
+      <div class="modal-content">
+        <div>
+          <h2 id="modalTitle" style="font-size: 20px; line-height: 1.25;">Название товара</h2>
+          <div style="font-size: 19px; font-weight: 800; margin-top: 5px;" id="modalPrice">0 ₸</div>
+        </div>
+        <div class="modal-sub" data-i18n="preorder">Под заказ (14–20 дней)</div>
+
+        <div class="option-group" id="colorGroup">
+          <label data-i18n="colorLabel">Цвет</label>
+          <div class="pills" id="modalColors"></div>
+        </div>
+
+        <div class="option-group">
+          <label data-i18n="sizeLabel">Размер</label>
+          <div class="pills" id="modalSizes"></div>
+        </div>
+
+        <button class="size-chart-toggle" id="sizeChartBtn" data-i18n="sizeChart">Таблица размеров</button>
+        <div class="size-chart-box" id="sizeChartBox"></div>
+
+        <a href="#" target="_blank" class="btn btn-primary" id="orderTgBtn" style="justify-content: center; padding: 13px; margin-top: auto; font-size: 14px;" data-i18n="orderTg">Заказать в Telegram</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TELEGRAM_USERNAME = "Xzktotomb";
+
+    const products = [
+{id:27,isNew:true,category:"hoodies",chartType:"top",title:"Худи Plein",price:"16 000 ₸",sizes:["S","M","L","XL"],variants:[{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"27.jpg"},{name:{ru:"Вид сзади",kz:"Артқы жағы",en:"Back view"},hex:"#111111",img:"27_2.jpg"}]},
+{id:28,isNew:true,category:"accessories",chartType:"cap",title:"Перчатки Mertra",price:"14 000 ₸",sizes:["One Size"],variants:[{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"28.jpg"},{name:{ru:"С принтом",kz:"Басылыммен",en:"Printed"},hex:"#111111",img:"28_2.jpg"}]},
+{id:29,isNew:true,category:"jeans",chartType:"jeans",title:"Штаны с логотипом",price:"12 000 ₸",sizes:["S","M","L","XL"],variants:[{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"29.jpg"},{name:{ru:"Серый",kz:"Сұр",en:"Grey"},hex:"#9ca3af",img:"29_2.jpg"}]},
+{id:30,isNew:true,category:"jeans",chartType:"jeans",title:"Штаны oversize",price:"14 500 ₸",sizes:["S","M","L","XL"],variants:[{name:{ru:"Светло-серый",kz:"Ашық сұр",en:"Light Grey"},hex:"#d1d5db",img:"30.jpg"},{name:{ru:"Темно-серый",kz:"Қою сұр",en:"Dark Grey"},hex:"#4b5563",img:"30_2.jpg"},{name:{ru:"Темно-серый (вид 2)",kz:"Қою сұр (2)",en:"Dark Grey 2"},hex:"#4b5563",img:"30_3.jpg"},{name:{ru:"Темно-серый (вид 3)",kz:"Қою сұр (3)",en:"Dark Grey 3"},hex:"#4b5563",img:"30_4.jpg"}]},
+{id:31,isNew:true,category:"hoodies",chartType:"top",title:"Худи Chrome Hearts Pink Floral",price:"15 500 ₸",sizes:["S","M","L","XL"],variants:[{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"31.jpg"},{name:{ru:"Белый",kz:"Ақ",en:"White"},hex:"#f4f4f5",img:"31_2.jpg"}]},
+{id:32,isNew:true,category:"jeans",chartType:"jeans",title:"Штаны Hellstar",price:"14 000 ₸",sizes:["S","M","L","XL"],variants:[{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"32.jpg"},{name:{ru:"Серый",kz:"Сұр",en:"Grey"},hex:"#9ca3af",img:"32_2.jpg"}]},
+{id:33,isNew:true,category:"tshirts",chartType:"top",title:"Лонгслив Hellstar",price:"10 000 ₸",sizes:["S","M","L","XL"],variants:[{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"33.jpg"},{name:{ru:"Белый",kz:"Ақ",en:"White"},hex:"#f4f4f5",img:"33_2.jpg"}]},
+{id:34,isNew:true,category:"tshirts",chartType:"top",title:"Футболка Levi's",price:"11 000 ₸",sizes:["S","M","L","XL"],variants:[{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"34.jpg"},{name:{ru:"Белый",kz:"Ақ",en:"White"},hex:"#f4f4f5",img:"34_2.jpg"}]},
+{id:35,isNew:true,category:"shoes",chartType:"shoes",title:"Кроссовки chunky",price:"21 000 ₸",sizes:["39","40","41","42","43","44"],variants:[{name:{ru:"Бело-черный",kz:"Ақ-қара",en:"White/Black"},hex:"#f4f4f5",img:"35.jpg"}]},
+{id:36,isNew:true,category:"shoes",chartType:"shoes",title:"Balenciaga Arena High",price:"20 000 ₸",sizes:["39","40","41","42","43","44","45"],variants:[{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"36.jpg"},{name:{ru:"Белый",kz:"Ақ",en:"White"},hex:"#f4f4f5",img:"36_2.jpg"}]},
+{id:37,isNew:true,category:"shoes",chartType:"shoes",title:"Dior B22",price:"20 500 ₸",sizes:["39","40","41","42","43","44"],variants:[{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"37.jpg"}]},
+{id:38,isNew:true,category:"hoodies",chartType:"top",title:"Худи Hellstar с ягнятами",price:"15 500 ₸",sizes:["S","M","L","XL"],variants:[{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"38.jpg"}]},
+{id:39,isNew:true,category:"tshirts",chartType:"top",title:"Футболка Off-White",price:"9 500 ₸",sizes:["S","M","L","XL"],variants:[{name:{ru:"Белый",kz:"Ақ",en:"White"},hex:"#f4f4f5",img:"39.jpg"},{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"39_2.jpg"}]},
+{id:40,isNew:true,category:"shoes",chartType:"shoes",title:"Кроссовки ODSY-1000",price:"23 500 ₸",sizes:["39","40","41","42","43","44"],variants:[{name:{ru:"Белый",kz:"Ақ",en:"White"},hex:"#f4f4f5",img:"40.jpg"},{name:{ru:"Темно-серый с розовым",kz:"Қою сұр қызғылт",en:"Dark Grey/Pink"},hex:"#374151",img:"40_2.jpg"}]},
+{id:41,isNew:true,category:"shoes",chartType:"shoes",title:"Off-White Out Of Office",price:"20 000 ₸",sizes:["39","40","41","42","43","44"],variants:[{name:{ru:"Бело-чёрный",kz:"Ақ-қара",en:"White/Black"},hex:"#f4f4f5",img:"41.jpg"},{name:{ru:"Бело-серый",kz:"Ақ-сұр",en:"White/Grey"},hex:"#d1d5db",img:"41_2.jpg"},{name:{ru:"Чисто белый",kz:"Толық ақ",en:"Triple White"},hex:"#ffffff",img:"41_3.jpg"},{name:{ru:"Бело-чёрный 2",kz:"Ақ-қара 2",en:"White/Black 2"},hex:"#18181b",img:"41_4.jpg"}]},
+{id:42,isNew:true,category:"jackets",chartType:"top",title:"Куртка C.P. Company",price:"35 000 ₸",sizes:["S","M","L","XL"],variants:[{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"42.jpg"},{name:{ru:"Синий",kz:"Көк",en:"Blue"},hex:"#1e3a8a",img:"42_2.jpg"}]},
+{id:43,isNew:true,category:"shoes",chartType:"shoes",title:"Lanvin Curb",price:"25 000 ₸",sizes:["39","40","41","42","43","44"],variants:[{name:{ru:"Черный (голубые шнурки)",kz:"Қара (көк бау)",en:"Black (Blue laces)"},hex:"#111111",img:"43.jpg"},{name:{ru:"Черный (чёрные шнурки)",kz:"Қара (қара бау)",en:"Black (Black laces)"},hex:"#000000",img:"43_2.jpg"}]},
+{id:44,isNew:true,category:"tshirts",chartType:"top",title:"Футболка Cav Empt Graphic Tee",price:"10 000 ₸",sizes:["S","M","L","XL"],variants:[{name:{ru:"Белый",kz:"Ақ",en:"White"},hex:"#f4f4f5",img:"44.jpg"}]},
+{id:45,isNew:true,category:"tshirts",chartType:"top",title:"Лонгслив Cav Empt Eyes",price:"10 000 ₸",sizes:["S","M","L","XL"],variants:[{name:{ru:"Спереди",kz:"Алды",en:"Front"},hex:"#f4f4f5",img:"45.jpg"},{name:{ru:"Сзади",kz:"Арты",en:"Back"},hex:"#e4e4e7",img:"45_2.jpg"}]},
+{id:46,isNew:true,category:"shoes",chartType:"shoes",title:"Кеды Giuseppe Zanotti High Black Gold",price:"20 000 ₸",sizes:["39","40","41","42","43","44"],variants:[{name:{ru:"Черно-золотой",kz:"Қара-алтын",en:"Black/Gold"},hex:"#111111",img:"46.jpg"}]},
+{id:47,isNew:true,category:"shoes",chartType:"shoes",title:"Кроссовки Puma LaFrancé Black Pink",price:"26 500 ₸",sizes:["39","40","41","42","43","44"],variants:[{name:{ru:"Черно-розовый",kz:"Қара-қызғылт",en:"Black/Pink"},hex:"#111111",img:"47.jpg"}]},
+{id:48,isNew:true,category:"shoes",chartType:"shoes",title:"Кеды Philipp Plein High Studded",price:"28 000 ₸",sizes:["39","40","41","42","43","44"],variants:[{name:{ru:"Белый",kz:"Ақ",en:"White"},hex:"#f4f4f5",img:"48.jpg"},{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"48_2.jpg"}]},
+{id:49,isNew:true,category:"shoes",chartType:"shoes",title:"Кроссовки adidas Jeremy Scott Union Jack",price:"26 500 ₸",sizes:["36","37","38","39","40","41","42","43","44"],variants:[{name:{ru:"Белый мульти",kz:"Ақ мульти",en:"White Multi"},hex:"#f4f4f5",img:"49.jpg"}]},
+{id:50,isNew:true,category:"shoes",chartType:"shoes",title:"Кроссовки Nike Mind",price:"23 500 ₸",sizes:["36","37","38","39","40","41","42","43","44"],variants:[{name:{ru:"Белый",kz:"Ақ",en:"White"},hex:"#f4f4f5",img:"50.jpg"},{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"50_2.jpg"}]},
+{id:51,isNew:true,category:"shoes",chartType:"shoes",title:"Кроссовки Raf Simons Runner",price:"22 500 ₸",sizes:["39","40","41","42","43","44"],variants:[{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#27272a",img:"51.jpg"},{name:{ru:"Белый",kz:"Ақ",en:"White"},hex:"#f4f4f5",img:"51_2.jpg"},{name:{ru:"Полностью черный",kz:"Толық қара",en:"Triple Black"},hex:"#111111",img:"51_3.jpg"}]},
+{id:52,isNew:true,category:"shoes",chartType:"shoes",title:"Кроссовки Air Jordan 5 Retro",price:"23 000 ₸",sizes:["39","40","41","42","43","44"],variants:[{name:{ru:"Белый White Metallic",kz:"Ақ White Metallic",en:"White Metallic"},hex:"#f4f4f5",img:"52.jpg"},{name:{ru:"Черный Black Cat",kz:"Қара Black Cat",en:"Black Cat"},hex:"#18181b",img:"52_2.jpg"},{name:{ru:"Черный PSG",kz:"Қара PSG",en:"PSG"},hex:"#27272a",img:"52_3.jpg"},{name:{ru:"Черный Black Metallic",kz:"Қара Black Metallic",en:"Black Metallic"},hex:"#111111",img:"52_4.jpg"}]},
+{id:53,isNew:true,category:"shoes",chartType:"shoes",title:"Кеды Maison Margiela Replica",price:"28 500 ₸",sizes:["36","37","38","39","40","41","42","43","44"],variants:[{name:{ru:"Белый",kz:"Ақ",en:"White"},hex:"#f4f4f5",img:"53.jpg"},{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"53_2.jpg"}]},
+{id:54,isNew:true,category:"shoes",chartType:"shoes",title:"Кроссовки Dior B30",price:"24 000 ₸",sizes:["39","40","41","42","43","44"],variants:[{name:{ru:"Белый",kz:"Ақ",en:"White"},hex:"#f4f4f5",img:"54.jpg"},{name:{ru:"Черный",kz:"Қара",en:"Black"},hex:"#111111",img:"54_2.jpg"}]},
+
+      // НОВЫЕ ТОВАРЫ (21 - 26_2)
+      {
+        id: 21,
+        isNew: true,
+        category: "jeans",
+        chartType: "jeans",
+        title: "Джинсы True Religion Red Stitch",
+        price: "15 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#141416", img: "21.jpg" },
+          { name: { ru: "Синий", kz: "Көк", en: "Crystal Blue" }, hex: "#5b7c99", img: "21_2.jpg" }
+        ]
+      },
+      {
+        id: 22,
+        isNew: true,
+        category: "jeans",
+        chartType: "jeans",
+        title: "Джинсы Gallery Dept. Flared",
+        price: "17 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Серый", kz: "Сұр", en: "Grey" }, hex: "#6b7280", img: "22.jpg" },
+          { name: { ru: "Светло-голубой", kz: "Ашық көгілдір", en: "Ice Blue" }, hex: "#bae6fd", img: "22_2.jpg" },
+          { name: { ru: "Темно-серый", kz: "Қою сұр", en: "Charcoal" }, hex: "#27272a", img: "22_3.jpg" }
+        ]
+      },
+      {
+        id: 23,
+        isNew: true,
+        category: "jeans",
+        chartType: "jeans",
+        title: "Штаны Nike Tech Fleece",
+        price: "14 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#111111", img: "23.jpg" },
+          { name: { ru: "Черно-серый", kz: "Қара-сұр", en: "Two-Tone" }, hex: "#4b5563", img: "23_2.jpg" },
+          { name: { ru: "Серый", kz: "Сұр", en: "Grey" }, hex: "#9ca3af", img: "23_3.jpg" }
+        ]
+      },
+      {
+        id: 24,
+        isNew: true,
+        category: "shoes",
+        chartType: "shoes",
+        title: "Кроссовки Air Jordan 13",
+        price: "25 000 ₸",
+        sizes: ["39", "40", "41", "42", "43", "44"],
+        variants: [
+          { name: { ru: "Черный Black Cat", kz: "Қара Black Cat", en: "Black Cat" }, hex: "#111111", img: "24.jpg" },
+          { name: { ru: "Красно-белый Cherry", kz: "Қызыл-ақ Cherry", en: "Cherry" }, hex: "#b91c1c", img: "24_2.jpg" }
+        ]
+      },
+      {
+        id: 25,
+        isNew: true,
+        category: "shoes",
+        chartType: "shoes",
+        title: "Кроссовки Air Jordan 4",
+        price: "25 000 ₸",
+        sizes: ["39", "40", "41", "42", "43", "44"],
+        variants: [
+          { name: { ru: "Черный Black Cat", kz: "Қара Black Cat", en: "Black Cat" }, hex: "#111111", img: "25.jpg" },
+          { name: { ru: "Белый White Cement", kz: "Ақ White Cement", en: "White Cement" }, hex: "#f4f4f5", img: "25_2.jpg" }
+        ]
+      },
+      {
+        id: 26,
+        isNew: true,
+        category: "tshirts",
+        chartType: "top",
+        title: "Футболка Acne Studios 1996",
+        price: "9 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#18181b", img: "26.jpg" },
+          { name: { ru: "Белый", kz: "Ақ", en: "White" }, hex: "#f4f4f5", img: "26_2.jpg" }
+        ]
+      },
+
+      // ОСНОВНОЙ КАТАЛОГ (1 - 20_2)
+      {
+        id: 15,
+        category: "jackets",
+        chartType: "top",
+        title: "Пуховик Canada Goose Crofton Black",
+        price: "25 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#111111", img: "15.jpg" }
+        ]
+      },
+      {
+        id: 16,
+        category: "jackets",
+        chartType: "top",
+        title: "Пуховик Burberry Check Hood Black",
+        price: "26 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#111111", img: "16.jpg" }
+        ]
+      },
+      {
+        id: 17,
+        category: "jackets",
+        chartType: "top",
+        title: "Пуховик Moose Knuckles Fur Hood Black",
+        price: "36 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#111111", img: "17.jpg" }
+        ]
+      },
+      {
+        id: 20,
+        category: "hoodies",
+        chartType: "top",
+        title: "Худи Lanvin Curb Woven Ribbon",
+        price: "19 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#141416", img: "20.jpg" },
+          { name: { ru: "Белый", kz: "Ақ", en: "White" }, hex: "#f4f4f5", img: "20_2.jpg" }
+        ]
+      },
+      {
+        id: 19,
+        category: "shoes",
+        chartType: "shoes",
+        title: "Дутики Moon Boot Classic",
+        price: "27 000 ₸",
+        sizes: ["36", "37", "38", "39", "40", "41", "42", "43", "44"],
+        variants: [
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#111111", img: "19.jpg" },
+          { name: { ru: "Белый", kz: "Ақ", en: "White" }, hex: "#f4f4f5", img: "19_2.jpg" }
+        ]
+      },
+      {
+        id: 18,
+        category: "shoes",
+        chartType: "shoes",
+        title: "Ботинки Timberland x LV / Supreme",
+        price: "25 000 ₸",
+        sizes: ["39", "40", "41", "42", "43", "44"],
+        variants: [
+          { name: { ru: "Черный Supreme", kz: "Қара Supreme", en: "Black Supreme" }, hex: "#111111", img: "18.jpg" },
+          { name: { ru: "Желтый LV", kz: "Сары LV", en: "Tan LV" }, hex: "#c69255", img: "18_2.jpg" }
+        ]
+      },
+      {
+        id: 4,
+        category: "hoodies",
+        chartType: "top",
+        title: "Худи Supreme x Stone Island Warp Stripe",
+        price: "19 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#111111", img: "4.jpg" },
+          { name: { ru: "Белый", kz: "Ақ", en: "White" }, hex: "#f4f4f5", img: "4_2.jpg" }
+        ]
+      },
+      {
+        id: 1,
+        category: "hoodies",
+        chartType: "top",
+        title: "Свитер Mertra Abstract Knit Grey",
+        price: "13 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Серый", kz: "Сұр", en: "Grey" }, hex: "#9ca3af", img: "1.jpg" }
+        ]
+      },
+      {
+        id: 2,
+        category: "hoodies",
+        chartType: "top",
+        title: "Свитер Supreme Butterfly Jacquard",
+        price: "10 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Серый", kz: "Сұр", en: "Grey" }, hex: "#9ca3af", img: "2.jpg" },
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#111111", img: "2_2.jpg" }
+        ]
+      },
+      {
+        id: 3,
+        category: "hoodies",
+        chartType: "top",
+        title: "Худи Supreme x Champion Big Script",
+        price: "10 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#111111", img: "3.jpg" },
+          { name: { ru: "Темно-синий", kz: "Қою көк", en: "Navy" }, hex: "#1e293b", img: "3_2.jpg" }
+        ]
+      },
+      {
+        id: 5,
+        category: "hoodies",
+        chartType: "top",
+        title: "Свитер Corteiz Star Gradient Knit",
+        price: "15 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Градиент", kz: "Градиент", en: "Gradient" }, hex: "#a8a29e", img: "5.jpg" }
+        ]
+      },
+      {
+        id: 6,
+        category: "tshirts",
+        chartType: "top",
+        title: "Лонгслив Corteiz Rules The World Raglan",
+        price: "10 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Бело-черный", kz: "Ақ-қара", en: "White/Black" }, hex: "#18181b", img: "6.jpg" },
+          { name: { ru: "Бело-зеленый", kz: "Ақ-жасыл", en: "White/Olive" }, hex: "#4d5d33", img: "6_2.jpg" }
+        ]
+      },
+      {
+        id: 7,
+        category: "hoodies",
+        chartType: "top",
+        title: "Свитер Dior Winter Ski Knit",
+        price: "16 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Бело-голубой", kz: "Ақ-көгілдір", en: "White/Blue" }, hex: "#93c5fd", img: "7.jpg" }
+        ]
+      },
+      {
+        id: 8,
+        category: "shoes",
+        chartType: "shoes",
+        title: "Кеды Valentino Garavani Open Skate",
+        price: "25 000 ₸",
+        sizes: ["39", "40", "41", "42", "43", "44"],
+        variants: [
+          { name: { ru: "Бело-черный", kz: "Ақ-қара", en: "White/Black" }, hex: "#f4f4f5", img: "8.jpg" }
+        ]
+      },
+      {
+        id: 9,
+        category: "hoodies",
+        chartType: "top",
+        title: "Худи Backwoods Logo Grey",
+        price: "14 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Серый", kz: "Сұр", en: "Grey" }, hex: "#9ca3af", img: "9.jpg" }
+        ]
+      },
+      {
+        id: 10,
+        category: "hoodies",
+        chartType: "top",
+        title: "Худи Chrome Hearts Horseshoe Cross Grey",
+        price: "12 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Серый", kz: "Сұр", en: "Grey" }, hex: "#9ca3af", img: "10.jpg" }
+        ]
+      },
+      {
+        id: 11,
+        category: "tshirts",
+        chartType: "top",
+        title: "Футболка Comme des Garçons Tactical Vest",
+        price: "7 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#111111", img: "11.jpg" },
+          { name: { ru: "Белый", kz: "Ақ", en: "White" }, hex: "#f4f4f5", img: "11_2.jpg" }
+        ]
+      },
+      {
+        id: 12,
+        category: "jeans",
+        chartType: "jeans",
+        title: "Джинсы Flared Denim Black",
+        price: "11 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#111111", img: "12.jpg" }
+        ]
+      },
+      {
+        id: 13,
+        category: "accessories",
+        chartType: "cap",
+        title: "Шапка U.S. Polo Assn. (USPA)",
+        price: "10 000 ₸",
+        sizes: ["One Size"],
+        variants: [
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#18181b", img: "13.jpg" }
+        ]
+      },
+      {
+        id: 14,
+        category: "accessories",
+        chartType: "jeans",
+        title: "Трусы-боксеры PSD Underwear Black",
+        price: "5 000 ₸",
+        sizes: ["S", "M", "L", "XL"],
+        variants: [
+          { name: { ru: "Черный", kz: "Қара", en: "Black" }, hex: "#111111", img: "14.jpg" }
+        ]
+      }
+    ];
+
+    const i18n = {
+      ru: {
+        write: "Написать",
+        newDropBadge: "Новый ассортимент · Зимний дроп",
+        heroTitle: "QQ STORE — уличная одежда",
+        heroSubtitle: "Каталог под заказ (14–20 дней): выбираешь вещь, цвет и размер, оформляем в Telegram.",
+        badge1: "Зимний дроп без оверпрайса",
+        badge2: "Скидка 10% при заказе от 2 вещей",
+        badge3: "Доставка по Астане день в день и по всему Казахстану",
+        catAll: "Все",
+        catJackets: "Куртки",
+        catHoodies: "Худи и Свитеры",
+        catTshirts: "Футболки и Лонгсливы",
+        catJeans: "Джинсы и Штаны",
+        catShoes: "Обувь",
+        catAccessories: "Аксессуары",
+        searchPlaceholder: "Поиск по названию...",
+        preorder: "Под заказ (14–20 дней)",
+        colorLabel: "Цвет",
+        sizeLabel: "Размер",
+        sizeChart: "Таблица размеров",
+        orderTg: "Заказать в Telegram",
+        emptySearch: "Ничего не найдено по вашему запросу.",
+        copyright: "© QQ STORE · Доставка по Астане день в день и по всему Казахстану",
+        sizeNote: "Не уверены в размере? Напишите свой рост и вес менеджеру в Telegram — подберём идеальную посадку.",
+        tgTemplate: (title, color, size, price) =>
+          `Здравствуйте! Хочу заказать: ${title}${color ? ` (${color})` : ""}, размер: ${size}, цена: ${price}`
+      },
+      kz: {
+        write: "Жазу",
+        newDropBadge: "Жаңа ассортимент · Қысқы топтама",
+        heroTitle: "QQ STORE — көше киімдері",
+        heroSubtitle: "Тапсырыс бойынша каталог (14–20 күн): киімді, түсін және өлшемін таңда, Telegram-да рәсімдейміз.",
+        badge1: "Артық бағасыз қысқы топтама",
+        badge2: "2 заттан бастап тапсырысқа 10% жеңілдік",
+        badge3: "Астана бойынша сол күні және бүкіл Қазақстанға жеткізу",
+        catAll: "Барлығы",
+        catJackets: "Күртешелер",
+        catHoodies: "Худи және Свитерлер",
+        catTshirts: "Футболкалар мен Лонгсливтер",
+        catJeans: "Джинсы және Шалбарлар",
+        catShoes: "Аяқ киім",
+        catAccessories: "Аксессуарлар",
+        searchPlaceholder: "Атауы бойынша іздеу...",
+        preorder: "Тапсырыспен (14–20 күн)",
+        colorLabel: "Түсі",
+        sizeLabel: "Өлшемі",
+        sizeChart: "Өлшемдер кестесі",
+        orderTg: "Telegram арқылы тапсырыс беру",
+        emptySearch: "Сұранысыңыз бойынша ештеңе табылмады.",
+        copyright: "© QQ STORE · Астана бойынша сол күні және бүкіл Қазақстанға жеткізу",
+        sizeNote: "Өлшемге сенімді болмасаңыз, Telegram-да бойыңыз бен салмағыңызды жазыңыз — дәл өлшемді таңдап береміз.",
+        tgTemplate: (title, color, size, price) =>
+          `Сәлеметсіз бе! Тапсырыс бергім келеді: ${title}${color ? ` (${color})` : ""}, өлшемі: ${size}, бағасы: ${price}`
+      },
+      en: {
+        write: "Message",
+        newDropBadge: "New Drop · Fresh Arrivals",
+        heroTitle: "QQ STORE — Streetwear",
+        heroSubtitle: "Pre-order catalog (14–20 days): pick an item, color, and size, and order via Telegram.",
+        badge1: "Winter drop without overprice",
+        badge2: "10% off when ordering 2+ items",
+        badge3: "Same-day delivery in Astana & across Kazakhstan",
+        catAll: "All",
+        catJackets: "Jackets",
+        catHoodies: "Hoodies & Sweaters",
+        catTshirts: "T-Shirts & Longsleeves",
+        catJeans: "Jeans & Pants",
+        catShoes: "Footwear",
+        catAccessories: "Accessories",
+        searchPlaceholder: "Search by name...",
+        preorder: "Pre-order (14–20 days)",
+        colorLabel: "Color",
+        sizeLabel: "Size",
+        sizeChart: "Size chart",
+        orderTg: "Order on Telegram",
+        emptySearch: "No items found matching your search.",
+        copyright: "© QQ STORE · Same-day delivery in Astana & across Kazakhstan",
+        sizeNote: "Unsure about the size? Send your height and weight to our manager on Telegram for a custom fit recommendation.",
+        tgTemplate: (title, color, size, price) =>
+          `Hello! I would like to order: ${title}${color ? ` (${color})` : ""}, size: ${size}, price: ${price}`
+      }
+    };
+
+    const charts = {
+      top: {
+        ru: `<table><tr><th>Размер</th><th>Рост (см)</th><th>Вес (кг)</th><th>Грудь (см)</th><th>Длина (см)</th></tr>
+             <tr><td>S</td><td>160–170</td><td>48–58</td><td>112</td><td>67</td></tr>
+             <tr><td>M</td><td>170–178</td><td>58–68</td><td>116</td><td>70</td></tr>
+             <tr><td>L</td><td>178–185</td><td>68–80</td><td>120</td><td>73</td></tr>
+             <tr><td>XL</td><td>185–193</td><td>80–95</td><td>124</td><td>76</td></tr></table>`,
+        kz: `<table><tr><th>Өлшем</th><th>Бойы (см)</th><th>Салмағы (кг)</th><th>Кеуде (см)</th><th>Ұзындығы (см)</th></tr>
+             <tr><td>S</td><td>160–170</td><td>48–58</td><td>112</td><td>67</td></tr>
+             <tr><td>M</td><td>170–178</td><td>58–68</td><td>116</td><td>70</td></tr>
+             <tr><td>L</td><td>178–185</td><td>68–80</td><td>120</td><td>73</td></tr>
+             <tr><td>XL</td><td>185–193</td><td>80–95</td><td>124</td><td>76</td></tr></table>`,
+        en: `<table><tr><th>Size</th><th>Height (cm)</th><th>Weight (kg)</th><th>Chest (cm)</th><th>Length (cm)</th></tr>
+             <tr><td>S</td><td>160–170</td><td>48–58</td><td>112</td><td>67</td></tr>
+             <tr><td>M</td><td>170–178</td><td>58–68</td><td>116</td><td>70</td></tr>
+             <tr><td>L</td><td>178–185</td><td>68–80</td><td>120</td><td>73</td></tr>
+             <tr><td>XL</td><td>185–193</td><td>80–95</td><td>124</td><td>76</td></tr></table>`
+      },
+      jeans: {
+        ru: `<table><tr><th>Размер</th><th>Рост (см)</th><th>Талия (см)</th><th>Бёдра (см)</th></tr>
+             <tr><td>S</td><td>165–173</td><td>76</td><td>102</td></tr>
+             <tr><td>M</td><td>173–180</td><td>80</td><td>106</td></tr>
+             <tr><td>L</td><td>180–187</td><td>84</td><td>110</td></tr>
+             <tr><td>XL</td><td>187–194</td><td>88</td><td>114</td></tr></table>`,
+        kz: `<table><tr><th>Өлшем</th><th>Бойы (см)</th><th>Бел (см)</th><th>Жамбас (см)</th></tr>
+             <tr><td>S</td><td>165–173</td><td>76</td><td>102</td></tr>
+             <tr><td>M</td><td>173–180</td><td>80</td><td>106</td></tr>
+             <tr><td>L</td><td>180–187</td><td>84</td><td>110</td></tr>
+             <tr><td>XL</td><td>187–194</td><td>88</td><td>114</td></tr></table>`,
+        en: `<table><tr><th>Size</th><th>Height (cm)</th><th>Waist (cm)</th><th>Hips (cm)</th></tr>
+             <tr><td>S</td><td>165–173</td><td>76</td><td>102</td></tr>
+             <tr><td>M</td><td>173–180</td><td>80</td><td>106</td></tr>
+             <tr><td>L</td><td>180–187</td><td>84</td><td>110</td></tr>
+             <tr><td>XL</td><td>187–194</td><td>88</td><td>114</td></tr></table>`
+      },
+      shoes: {
+        ru: `<table><tr><th>Размер (EU)</th><th>Длина стопы (см)</th></tr>
+             <tr><td>36–38</td><td>23.0 – 24.5 см</td></tr>
+             <tr><td>39 / 40</td><td>25.0 / 25.5 см</td></tr>
+             <tr><td>41 / 42</td><td>26.0 / 27.0 см</td></tr>
+             <tr><td>43 / 44</td><td>27.5 / 28.5 см</td></tr></table>`,
+        kz: `<table><tr><th>Өлшем (EU)</th><th>Табан ұзындығы (см)</th></tr>
+             <tr><td>36–38</td><td>23.0 – 24.5 см</td></tr>
+             <tr><td>39 / 40</td><td>25.0 / 25.5 см</td></tr>
+             <tr><td>41 / 42</td><td>26.0 / 27.0 см</td></tr>
+             <tr><td>43 / 44</td><td>27.5 / 28.5 см</td></tr></table>`,
+        en: `<table><tr><th>Size (EU)</th><th>Foot Length (cm)</th></tr>
+             <tr><td>36–38</td><td>23.0 – 24.5 cm</td></tr>
+             <tr><td>39 / 40</td><td>25.0 / 25.5 cm</td></tr>
+             <tr><td>41 / 42</td><td>26.0 / 27.0 cm</td></tr>
+             <tr><td>43 / 44</td><td>27.5 / 28.5 cm</td></tr></table>`
+      },
+      cap: {
+        ru: `<table><tr><th>Размер</th><th>Обхват головы (см)</th></tr>
+             <tr><td>One Size</td><td>55 – 61 см (эластичная вязка)</td></tr></table>`,
+        kz: `<table><tr><th>Өлшем</th><th>Бас шеңбері (см)</th></tr>
+             <tr><td>One Size</td><td>55 – 61 см (созылмалы)</td></tr></table>`,
+        en: `<table><tr><th>Size</th><th>Head Circumference (cm)</th></tr>
+             <tr><td>One Size</td><td>55 – 61 cm (stretch fit)</td></tr></table>`
+      }
+    };
+
+    let currentLang = "ru";
+    let currentCategory = "all";
+    let searchQuery = "";
+    let selectedProduct = null;
+    let selectedVariantIdx = 0;
+    let selectedSize = "";
+
+    const grid = document.getElementById("productGrid");
+    const categoryTabs = document.getElementById("categoryTabs");
+    const searchInput = document.getElementById("searchInput");
+
+    function getCategoryLabel(catKey) {
+      const map = {
+        jackets: i18n[currentLang].catJackets,
+        hoodies: i18n[currentLang].catHoodies,
+        tshirts: i18n[currentLang].catTshirts,
+        jeans: i18n[currentLang].catJeans,
+        shoes: i18n[currentLang].catShoes,
+        accessories: i18n[currentLang].catAccessories
+      };
+      return map[catKey] || "";
+    }
+
+    function renderProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === "all" || p.category === currentCategory;
+        const matchSearch = !q || p.title.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state">${i18n[currentLang].emptySearch}</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item, idx) => {
+        const delay = Math.min(idx * 25, 250);
+        const dotsHtml = item.variants.length > 1
+          ? `<div class="color-dots">${item.variants.map(v => `<span class="color-dot" style="background:${v.hex}"></span>`).join("")}</div>`
+          : "";
+        const newBadge = item.isNew ? `<span class="new-tag">NEW</span>` : "";
+
+        return `
+          <article class="card" style="animation-delay:${delay}ms" onclick="openModal(${item.id})">
+            <div class="card-img-box">
+              <span class="status-tag">${i18n[currentLang].preorder}</span>
+              ${newBadge}
+              <img class="card-img" src="${item.variants[0].img}" alt="${item.title}" loading="lazy" decoding="async" />
+            </div>
+            <div class="card-body">
+              <div class="card-cat">${getCategoryLabel(item.category)}</div>
+              <div class="card-title">${item.title}</div>
+              ${dotsHtml}
+              <div class="card-price">${item.price}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    categoryTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-btn");
+      if (!btn) return;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentCategory = btn.dataset.cat;
+      renderProducts();
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    // Modal logic
+    const modal = document.getElementById("productModal");
+    const closeModalBtn = document.getElementById("closeModal");
+    const sizeChartBtn = document.getElementById("sizeChartBtn");
+    const sizeChartBox = document.getElementById("sizeChartBox");
+    const modalImg = document.getElementById("modalImg");
+
+    function updateTgLink() {
+      if (!selectedProduct) return;
+      const colorName = selectedProduct.variants.length > 1
+        ? selectedProduct.variants[selectedVariantIdx].name[currentLang]
+        : "";
+      const text = i18n[currentLang].tgTemplate(
+        selectedProduct.title,
+        colorName,
+        selectedSize,
+        selectedProduct.price
+      );
+      document.getElementById("orderTgBtn").href = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderSizeChart() {
+      if (!selectedProduct) return;
+      const type = selectedProduct.chartType || "top";
+      sizeChartBox.innerHTML = `${charts[type][currentLang]}<div class="size-note">${i18n[currentLang].sizeNote}</div>`;
+    }
+
+    window.openModal = function(id) {
+      selectedProduct = products.find(p => p.id === id);
+      if (!selectedProduct) return;
+
+      selectedVariantIdx = 0;
+      selectedSize = selectedProduct.sizes[0];
+
+      modalImg.src = selectedProduct.variants[0].img;
+      document.getElementById("modalTitle").textContent = selectedProduct.title;
+      document.getElementById("modalPrice").textContent = selectedProduct.price;
+
+      const colorGroup = document.getElementById("colorGroup");
+      const colorsContainer = document.getElementById("modalColors");
+
+      if (selectedProduct.variants.length > 1) {
+        colorGroup.style.display = "block";
+        colorsContainer.innerHTML = selectedProduct.variants.map((v, idx) => `
+          <button class="pill ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
+            <span class="pill-swatch" style="background:${v.hex}"></span>
+            <span>${v.name[currentLang]}</span>
+          </button>
+        `).join("");
+
+        colorsContainer.onclick = (e) => {
+          const pill = e.target.closest(".pill");
+          if (!pill) return;
+          colorsContainer.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          selectedVariantIdx = Number(pill.dataset.idx);
+          modalImg.style.opacity = "0.4";
+          modalImg.src = selectedProduct.variants[selectedVariantIdx].img;
+          modalImg.onload = () => { modalImg.style.opacity = "1"; };
+          updateTgLink();
+        };
+      } else {
+        colorGroup.style.display = "none";
+      }
+
+      const sizesContainer = document.getElementById("modalSizes");
+      sizesContainer.innerHTML = selectedProduct.sizes.map((s, idx) => `
+        <button class="pill ${idx === 0 ? 'active' : ''}" data-size="${s}">${s}</button>
+      `).join("");
+
+      sizesContainer.onclick = (e) => {
+        const pill = e.target.closest(".pill");
+        if (!pill) return;
+        sizesContainer.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        selectedSize = pill.dataset.size;
+        updateTgLink();
+      };
+
+      sizeChartBox.classList.remove("open");
+      renderSizeChart();
+      updateTgLink();
+      modal.classList.add("open");
+    };
+
+    closeModalBtn.onclick = () => modal.classList.remove("open");
+    modal.onclick = (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    };
+    sizeChartBtn.onclick = () => sizeChartBox.classList.toggle("open");
+
+    // Language switch
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentLang = btn.dataset.lang;
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+          const key = el.dataset.i18n;
+          if (i18n[currentLang][key]) {
+            el.textContent = i18n[currentLang][key];
+          }
+        });
+
+        searchInput.placeholder = i18n[currentLang].searchPlaceholder;
+        renderProducts();
+        if (modal.classList.contains("open")) {
+          renderSizeChart();
+          updateTgLink();
+        }
+      });
+    });
+
+    // Theme switch: Авто (19:00–07:00 dark, 07:00–19:00 light), Тёмная, Светлая
+    const themeModes = ["auto", "dark", "light"];
+    const themeLabels = {
+      ru: { auto: "Авто", dark: "Тёмная", light: "Светлая" },
+      kz: { auto: "Авто", dark: "Қараңғы", light: "Жарық" },
+      en: { auto: "Auto", dark: "Dark", light: "Light" }
+    };
+    let themeIdx = 0;
+    const themeBtn = document.getElementById("themeBtn");
+
+    function applyTheme(mode) {
+      if (mode === "auto") {
+        const hour = new Date().getHours();
+        const isNight = hour >= 19 || hour < 7;
+        document.documentElement.setAttribute("data-theme", isNight ? "dark" : "light");
+      } else {
+        document.documentElement.setAttribute("data-theme", mode);
+      }
+      themeBtn.textContent = themeLabels[currentLang][mode];
+    }
+
+    themeBtn.addEventListener("click", () => {
+      themeIdx = (themeIdx + 1) % themeModes.length;
+      applyTheme(themeModes[themeIdx]);
+    });
+
+    applyTheme("auto");
+    renderProducts();
+  </script>
+</body>
+</html>
